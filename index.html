@@ -609,7 +609,12 @@ footer p{margin:0}
   // ---------- avvio ----------
   setLang(detect(), false);
   var H = { '#windows': 'win', '#android': 'and', '#musica': 'mus', '#chi-sono': 'chi', '#contatti': 'con' };
-  pick(H[location.hash] || 'win', true);
+  // linguetta iniziale secondo il dispositivo: Android -> Android, iPhone/iPad -> Musica, il resto -> Windows
+  var ua = navigator.userAgent || '';
+  var dev = /Android/i.test(ua) ? 'and'
+          : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'mus'
+          : 'win';
+  pick(H[location.hash] || dev, true);
   motive();
 })();
 </script>
